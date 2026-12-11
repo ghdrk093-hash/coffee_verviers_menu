@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Verviers — Menu &amp; Bean Guide</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF7F0;
+      color: #1C1917;
+    }
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .brand-yellow {
+      background-color: #E3B528;
+    }
+    .brand-border {
+      border-color: #D6CEBE;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 antialiased">
+
+  <!-- Top Brand Header -->
+  <header class="brand-yellow text-stone-900 shadow-sm">
+    <div class="max-w-xl mx-auto px-4 pt-5 pb-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-stone-900/10 text-stone-900 px-2.5 py-1 rounded-full">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+          <span id="badge-text">Specialty Coffee</span>
+        </span>
+        <!-- Language Switcher -->
+        <div class="flex items-center gap-1 bg-stone-900/10 p-1 rounded-lg" role="group" aria-label="Language selector">
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 text-xs font-semibold rounded-md transition bg-stone-900 text-amber-300">EN</button>
+          <button type="button" data-lang="ja" class="lang-btn px-2 py-1 text-xs font-semibold rounded-md transition text-stone-900 hover:bg-stone-900/10">日本語</button>
+          <button type="button" data-lang="zh" class="lang-btn px-2 py-1 text-xs font-semibold rounded-md transition text-stone-900 hover:bg-stone-900/10">中文</button>
+          <button type="button" data-lang="ko" class="lang-btn px-2 py-1 text-xs font-semibold rounded-md transition text-stone-900 hover:bg-stone-900/10">한국어</button>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <!-- Beret emblem inspired by shop logo -->
+        <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-stone-900 text-amber-300 mb-1.5 shadow-sm" aria-hidden="true">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 5c-4.8 0-8.5 2.3-8.5 5.2 0 1.3.8 2.4 2.1 3.1-.3.8-.1 1.7.6 2.2.8.6 1.9.5 2.6-.2 1 .2 2.1.3 3.2.3 4.8 0 8.5-2.3 8.5-5.2C20.5 7.3 16.8 5 12 5zm0-2a1 1 0 0 1 1 1v1h-2V4a1 1 0 0 1 1-1z"/>
+          </svg>
+        </div>
+        <h1 class="font-display text-3xl font-extrabold tracking-tight text-stone-900">Coffee Verviers</h1>
+        <p class="text-xs font-medium tracking-widest text-stone-800 mt-0.5">커피 베르비에</p>
+      </div>
+
+      <!-- Top-level Page Tabs (Menu & Order vs. Bean Guide) -->
+      <div class="mt-4 grid grid-cols-2 gap-1.5 bg-stone-900/10 p-1 rounded-xl" role="tablist" aria-label="Page navigation">
+        <button type="button" role="tab" id="tab-menu" data-page="menu" class="page-tab-btn py-2 px-3 rounded-lg text-xs font-bold transition bg-stone-900 text-amber-300 shadow-xs">
+          Menu &amp; Order
+        </button>
+        <button type="button" role="tab" id="tab-beans" data-page="beans" class="page-tab-btn py-2 px-3 rounded-lg text-xs font-bold transition text-stone-900 hover:bg-stone-900/10">
+          Bean Guide
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-4">
+
+    <!-- PAGE 1: MENU & ORDER -->
+    <div id="page-menu" class="space-y-5">
+      <!-- Ordering Guide / Notice Card -->
+      <section aria-labelledby="notice-heading" class="bg-white rounded-2xl border brand-border shadow-sm p-4">
+        <div class="flex items-center justify-between mb-2.5 gap-2">
+          <h2 id="notice-heading" class="text-sm font-bold uppercase tracking-wide text-stone-800 flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>
+            <span id="txt-notice-title">Ordering Guide &amp; Notice</span>
+          </h2>
+          <span id="txt-tap-hint" class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Tap items to build an order card</span>
+        </div>
+        <ul class="space-y-2 text-sm text-stone-700 leading-snug">
+          <li class="flex items-start gap-2">
+            <span class="text-amber-600 font-bold mt-0.5">•</span>
+            <span id="txt-notice-1">All espresso-based coffees come with a <strong>double shot (2 shots)</strong> by default. If you prefer a milder taste, please let us know in advance.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-amber-600 font-bold mt-0.5">•</span>
+            <span id="txt-notice-2"><strong>HOT and ICE</strong> drinks are the <strong>same price</strong>.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-amber-600 font-bold mt-0.5">•</span>
+            <span>
+              <span id="txt-notice-3">For coffee, choose your preferred <strong>bean / roaster</strong> (Terarosa, Coffee Libre, Coffee Montage, Single Origin, or Decaf).</span>
+              <button type="button" id="goto-beans-link" class="ml-1 inline-flex items-center text-xs font-bold text-amber-700 underline underline-offset-2 hover:text-amber-900">View Bean Guide →</button>
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-amber-600 font-bold mt-0.5">•</span>
+            <span id="txt-notice-4">Our <strong>Single Origin</strong> bean changes every month.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category Filter Tabs -->
+      <nav aria-label="Menu categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-cat="all" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition bg-stone-900 text-amber-300">All</button>
+        <button type="button" data-cat="coffee" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white border brand-border text-stone-700 hover:bg-stone-100">Espresso &amp; Coffee</button>
+        <button type="button" data-cat="coldbrew" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white border brand-border text-stone-700 hover:bg-stone-100">Cold Brew</button>
+        <button type="button" data-cat="ade" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white border brand-border text-stone-700 hover:bg-stone-100">Fruit Ades</button>
+        <button type="button" data-cat="tea" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white border brand-border text-stone-700 hover:bg-stone-100">Tea &amp; Non-Coffee</button>
+      </nav>
+
+      <!-- Menu Container -->
+      <div id="menu-container" class="space-y-6"></div>
+    </div>
+
+    <!-- PAGE 2: BEAN GUIDE -->
+    <div id="page-beans" class="space-y-4 hidden">
+      <div class="bg-white rounded-2xl border brand-border shadow-sm p-4">
+        <h2 id="txt-beans-page-title" class="text-base font-bold text-stone-900">Coffee Bean Guide</h2>
+        <p id="txt-beans-page-sub" class="text-xs text-stone-600 mt-1">Compare our 5 specialty coffee beans and pick the flavor profile you prefer.</p>
+      </div>
+
+      <div id="beans-guide-list" class="space-y-3"></div>
+
+      <button type="button" id="back-to-menu-btn" class="w-full py-3.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-amber-300 text-sm font-bold transition shadow-sm">
+        ← Back to Menu &amp; Order
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Floating Bottom Order Bar -->
+  <div id="order-bar" class="fixed bottom-0 inset-x-0 z-30 p-3 bg-gradient-to-t from-[#FAF7F0] via-[#FAF7F0]/95 to-transparent pointer-events-none hidden">
+    <div class="max-w-xl mx-auto pointer-events-auto">
+      <button type="button" id="open-order-btn" class="w-full flex items-center justify-between bg-stone-900 hover:bg-stone-800 active:scale-[0.99] text-white px-5 py-3.5 rounded-2xl shadow-lg transition">
+        <div class="flex items-center gap-3">
+          <span id="order-count-badge" class="inline-flex items-center justify-center w-6 h-6 rounded-full brand-yellow text-stone-900 text-xs font-bold">0</span>
+          <span id="txt-show-staff" class="text-sm font-semibold">Show Order to Staff</span>
+        </div>
+        <span id="order-total-text" class="text-sm font-bold text-amber-300">₩0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bean / Temperature / Shot / Syrup Customization Modal -->
+  <div id="option-modal" class="fixed inset-0 z-40 bg-stone-900/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="opt-modal-title">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="opt-modal-title" class="text-lg font-bold text-stone-900"></h3>
+          <p id="opt-modal-ko" class="text-xs text-stone-500 font-medium"></p>
+        </div>
+        <button type="button" id="close-opt-modal" class="p-1.5 rounded-full text-stone-500 hover:bg-stone-100" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Bean Selection (when applicable) -->
+      <div id="opt-bean-section" class="space-y-2 hidden">
+        <p id="txt-choose-bean" class="text-xs font-bold uppercase tracking-wider text-stone-500">1. Choose Bean / Roaster</p>
+        <div id="opt-bean-list" class="grid grid-cols-1 gap-2"></div>
+      </div>
+
+      <!-- Temp Selection (when applicable) -->
+      <div id="opt-temp-section" class="space-y-2 hidden">
+        <p id="txt-choose-temp" class="text-xs font-bold uppercase tracking-wider text-stone-500">Hot / Iced (Same Price)</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-temp="HOT" class="temp-choice-btn py-2.5 px-3 rounded-xl border text-sm font-semibold transition">HOT (따뜻하게)</button>
+          <button type="button" data-temp="ICE" class="temp-choice-btn py-2.5 px-3 rounded-xl border text-sm font-semibold transition">ICE (차갑게)</button>
+        </div>
+      </div>
+
+      <!-- Shot Strength (when applicable) -->
+      <div id="opt-shot-section" class="space-y-2 hidden">
+        <p id="txt-choose-shot" class="text-xs font-bold uppercase tracking-wider text-stone-500">Espresso Strength</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-shot="regular" class="shot-choice-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition">Regular · 2 Shots</button>
+          <button type="button" data-shot="mild" class="shot-choice-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition">Milder · 연하게</button>
+        </div>
+      </div>
+
+      <!-- Sugar Syrup (when applicable) -->
+      <div id="opt-syrup-section" class="space-y-2 hidden">
+        <p id="txt-choose-syrup" class="text-xs font-bold uppercase tracking-wider text-stone-500">Sugar Syrup</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-syrup="none" class="syrup-choice-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition">No Syrup</button>
+          <button type="button" data-syrup="add" class="syrup-choice-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition">Add Sugar Syrup</button>
+        </div>
+      </div>
+
+      <button type="button" id="confirm-add-btn" class="w-full py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 font-bold text-sm transition">
+        Add to Order Card
+      </button>
+    </div>
+  </div>
+
+  <!-- Show-to-Staff Order Card Modal -->
+  <div id="staff-modal" class="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="staff-modal-title">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <div>
+          <h3 id="staff-modal-title" class="text-lg font-bold text-stone-900">주문서 · Order Card</h3>
+          <p id="txt-staff-sub" class="text-xs text-stone-500">Please show this screen to the staff at the counter.</p>
+        </div>
+        <button type="button" id="close-staff-modal" class="p-1.5 rounded-full text-stone-500 hover:bg-stone-100" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="staff-order-list" class="space-y-2.5"></div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-stone-200">
+        <span id="txt-total-label" class="text-sm font-semibold text-stone-600">Total</span>
+        <span id="staff-total-price" class="text-xl font-extrabold text-stone-900">₩0</span>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" id="clear-order-btn" class="w-1/3 py-3 rounded-xl border border-stone-300 text-stone-700 text-sm font-semibold hover:bg-stone-50 transition">Clear</button>
+        <button type="button" id="done-staff-btn" class="w-2/3 py-3 rounded-xl bg-stone-900 text-amber-300 text-sm font-bold hover:bg-stone-800 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BEANS = {
+      terarosa: { ko: '테라로사', en: 'Terarosa', ja: 'テラロサ', zh: 'Terarosa' },
+      libre:    { ko: '리브레', en: 'Coffee Libre', ja: 'コーヒーリブレ', zh: 'Coffee Libre' },
+      montage:  { ko: '몽타주', en: 'Coffee Montage', ja: 'コーヒーモンタージュ', zh: 'Coffee Montage' },
+      single:   { ko: '싱글오리진', en: 'Single Origin', ja: 'シングルオリジン', zh: '单一产地 (Single Origin)' },
+      decaf:    { ko: '디카페인', en: 'Decaf', ja: 'デカフェ', zh: '低因咖啡 (Decaf)' }
+    };
+
+    const BEAN_GUIDE_DATA = [
+      {
+        num: '1',
+        key: 'terarosa',
+        accent: 'bg-red-50 text-red-700 border-red-200',
+        title: {
+          en: 'Terarosa',
+          ja: 'テラロサ (Terarosa)',
+          zh: 'Terarosa (테라로사)',
+          ko: '테라로사'
+        },
+        subtitle: {
+          en: 'Terarosa Coffee',
+          ja: 'テラロサコーヒー',
+          zh: 'Terarosa 烘焙',
+          ko: 'TERAROSA COFFEE'
+        },
+        highlight: {
+          en: 'Boldest & Strongest',
+          ja: '一番濃厚な味わい',
+          zh: '最浓郁醇厚',
+          ko: '가장 진합니다'
+        },
+        desc: {
+          en: 'Well-balanced slight acidity and sweetness. Our strongest and boldest coffee.',
+          ja: 'ほどよい酸味と甘みのバランスが良いコーヒー。5種類の中で最も濃厚です。',
+          zh: '微酸与甜感平衡极佳，是店内口感最浓郁的一款咖啡。',
+          ko: '약간의 신맛과 단맛의 발란스가 좋은 커피. 가장 진합니다.'
+        },
+        tags: {
+          en: ['Balanced Acidity', 'Sweetness', 'Strongest Body'],
+          ja: ['ほどよい酸味', '甘み', '最も濃厚'],
+          zh: ['微酸平衡', '甜感', '最浓郁'],
+          ko: ['약간의 신맛', '단맛', '가장 진함']
+        }
+      },
+      {
+        num: '2',
+        key: 'libre',
+        accent: 'bg-sky-50 text-sky-800 border-sky-200',
+        title: {
+          en: "Coffee Libre 'Bad Blood'",
+          ja: "コーヒーリブレ 'Bad Blood'",
+          zh: "Coffee Libre 'Bad Blood'",
+          ko: "리브레 '배드 블러드'"
+        },
+        subtitle: {
+          en: 'Coffee Libre Roasters',
+          ja: 'コーヒーリブレ',
+          zh: 'Coffee Libre 烘焙',
+          ko: 'COFFEE LIBRE'
+        },
+        highlight: {
+          en: 'Bright Acidity',
+          ja: '華やかな酸味',
+          zh: '明亮果酸',
+          ko: '화사한 신맛'
+        },
+        desc: {
+          en: 'A modern-style coffee highlighted by bright, vibrant acidity and pleasant sweetness.',
+          ja: '華やかな酸味と甘みが引き立つ、新しいスタイルのコーヒーです。',
+          zh: '以明亮活泼的酸质与甜感为特色的新风格咖啡。',
+          ko: '화사한 신맛과 단맛이 돋보이는 새로운 스타일의 커피입니다.'
+        },
+        tags: {
+          en: ['Vibrant Acidity', 'Sweet Finish', 'Modern Style'],
+          ja: ['華やかな酸味', '甘み', 'ニュースタイル'],
+          zh: ['明亮酸质', '甘甜', '新风格'],
+          ko: ['화사한 신맛', '단맛', '새로운 스타일']
+        }
+      },
+      {
+        num: '3',
+        key: 'montage',
+        accent: 'bg-amber-50 text-amber-800 border-amber-200',
+        title: {
+          en: "Coffee Montage 'A Bitter-Sweet Life'",
+          ja: "コーヒーモンタージュ 'A Bitter-Sweet Life'",
+          zh: "Coffee Montage 'A Bitter-Sweet Life'",
+          ko: "몽타주 '비터 스윗 라이프'"
+        },
+        subtitle: {
+          en: 'Coffee Montage Roasting Co.',
+          ja: 'コーヒーモンタージュ',
+          zh: 'Coffee Montage 烘焙',
+          ko: 'COFFEE MONTAGE'
+        },
+        highlight: {
+          en: 'Low Acidity · High Sweetness',
+          ja: '酸味控えめ・優れた甘み',
+          zh: '几乎无酸 · 甜感出众',
+          ko: '신맛 거의 없음 · 뛰어난 단맛'
+        },
+        desc: {
+          en: 'Clean coffee with virtually no acidity and outstanding natural sweetness.',
+          ja: '酸味がほとんどなく、甘みが際立つすっきりとした味わいのコーヒーです。',
+          zh: '几乎没有酸味、甜感非常突出的干净顺口咖啡。',
+          ko: '신맛이 거의 없고 단맛이 뛰어난 깔끔한 커피입니다.'
+        },
+        tags: {
+          en: ['Virtually No Acidity', 'Outstanding Sweetness', 'Clean'],
+          ja: ['酸味ほぼなし', '優れた甘み', 'すっきり'],
+          zh: ['几乎无酸', '高甜度', '干净顺滑'],
+          ko: ['신맛 거의 없음', '뛰어난 단맛', '깔끔함']
+        }
+      },
+      {
+        num: '4',
+        key: 'single',
+        accent: 'bg-rose-50 text-rose-800 border-rose-200',
+        title: {
+          en: 'Monthly Single Origin — Dec: "Kenya AA"',
+          ja: '今月のシングルオリジン (12月) "ケニア AA"',
+          zh: '每月单一产地 (12月) "肯尼亚 AA"',
+          ko: '월간 싱글 — 12월 "케냐 AA"'
+        },
+        subtitle: {
+          en: 'Kenya Karindundu AA',
+          ja: 'ケニア カリンドゥンドゥ AA',
+          zh: '肯尼亚 Karindundu AA',
+          ko: '케냐 카린둔두 AA'
+        },
+        highlight: {
+          en: 'Fruity & Floral',
+          ja: 'フルーティー＆フローラル',
+          zh: '花果香浓郁',
+          ko: '12월의 추천 원두'
+        },
+        desc: {
+          en: 'A vibrant Kenyan coffee full of hibiscus, black currant, and cherry notes with milk chocolate and a juicy finish.',
+          ja: 'ハイビスカスやブラックカラント、チェリーの風味にあふれ、ミルクチョコレートのような甘みとジューシーな後味が楽しめるケニア産コーヒーです。',
+          zh: '充满木槿花、黑加仑和樱桃风味的优质肯尼亚咖啡，带有牛奶巧克力般顺滑与多汁口感。',
+          ko: '히비스커스와 블랙커런트, 체리 향미가 가득한 훌륭한 케냐 커피입니다.'
+        },
+        tags: {
+          en: ['Hibiscus', 'Black Currant', 'Cherry', 'Milk Chocolate', 'Juicy'],
+          ja: ['ハイビスカス', 'ブラックカラント', 'チェリー', 'ミルクチョコ'],
+          zh: ['木槿花', '黑加仑', '樱桃', '牛奶巧克力'],
+          ko: ['히비스커스', '블랙커런트', '체리', '밀크 초콜릿']
+        }
+      },
+      {
+        num: '5',
+        key: 'decaf',
+        accent: 'bg-teal-50 text-teal-800 border-teal-200',
+        title: {
+          en: "Decaf 'Night Hawk'",
+          ja: "デカフェ 'ナイトホーク (Night Hawk)'",
+          zh: "低因咖啡 'Night Hawk'",
+          ko: "디카페인 '나이트 호크'"
+        },
+        subtitle: {
+          en: 'Coffee Libre Decaf',
+          ja: 'コーヒーリブレ デカフェ',
+          zh: 'Coffee Libre 低因',
+          ko: 'COFFEE LIBRE deCAF'
+        },
+        highlight: {
+          en: 'Caffeine-Free · Creamy',
+          ja: 'カフェインレス・クリーミー',
+          zh: '低咖啡因 · 奶油醇厚',
+          ko: '디카페인'
+        },
+        desc: {
+          en: 'Smooth decaf with sweet notes of Korean rice syrup (jocheong), maple syrup, milk chocolate, and a creamy body.',
+          ja: '水飴（ジョチョン）、メープルシロップ、ミルクチョコレートのような甘みとクリーミーなボディ感が魅力のデカフェです。',
+          zh: '带有米糖浆、枫糖浆、牛奶巧克力风味及奶油般醇厚口感的低因咖啡。',
+          ko: '조청, 메이플시럽, 밀크 초콜릿, 크리미 바디가 특징입니다.'
+        },
+        tags: {
+          en: ['Rice Syrup', 'Maple Syrup', 'Milk Chocolate', 'Creamy Body'],
+          ja: ['ジョチョン', 'メープルシロップ', 'ミルクチョコ', 'クリーミー'],
+          zh: ['米糖浆', '枫糖浆', '牛奶巧克力', '奶油质感'],
+          ko: ['조청', '메이플시럽', '밀크 초콜릿', '크리미 바디']
+        }
+      }
+    ];
+
+    const MENU_DATA = [
+      {
+        category: 'coffee',
+        type: 'bean-drink',
+        hasTemp: true,
+        hasShot: true,
+        hasSyrup: true,
+        ko: '에스프레소',
+        names: { en: 'Espresso', ja: 'エスプレッソ', zh: '意式浓缩 (Espresso)' },
+        desc: { en: 'Rich & concentrated double shot', ja: '濃厚なダブルショット', zh: '浓郁双份浓缩' },
+        options: [
+          { bean: 'terarosa', price: 2600 },
+          { bean: 'libre', price: 3100 },
+          { bean: 'montage', price: 3000 },
+          { bean: 'single', price: 3500 },
+          { bean: 'decaf', price: 3400 }
+        ]
+      },
+      {
+        category: 'coffee',
+        type: 'bean-drink',
+        hasTemp: true,
+        hasShot: true,
+        hasSyrup: true,
+        ko: '아메리카노',
+        names: { en: 'Americano', ja: 'アメリカーノ', zh: '美式咖啡 (Americano)' },
+        desc: { en: 'Double shot espresso with water', ja: 'エスプレッソ＋お湯または冷水', zh: '双份浓缩加水' },
+        options: [
+          { bean: 'terarosa', price: 3100 },
+          { bean: 'libre', price: 3600 },
+          { bean: 'montage', price: 3500 },
+          { bean: 'single', price: 4000 },
+          { bean: 'decaf', price: 3900 }
+        ]
+      },
+      {
+        category: 'coffee',
+        type: 'bean-drink',
+        hasTemp: true,
+        hasShot: true,
+        hasSyrup: true,
+        ko: '카페라떼',
+        names: { en: 'Caffè Latte', ja: 'カフェラテ', zh: '拿铁咖啡 (Caffè Latte)' },
+        desc: { en: 'Double shot espresso with milk', ja: 'エスプレッソ＋ミルク', zh: '双份浓缩加牛奶' },
+        options: [
+          { bean: 'terarosa', price: 3600 },
+          { bean: 'libre', price: 4100 },
+          { bean: 'montage', price: 4000 },
+          { bean: 'single', price: 4500 },
+          { bean: 'decaf', price: 4400 }
+        ]
+      },
+      {
+        category: 'coldbrew',
+        type: 'bean-drink',
+        hasTemp: false,
+        fixedTempKo: 'ICE',
+        hasShot: false,
+        hasSyrup: true,
+        ko: '콜드브루(더치커피)',
+        names: { en: 'Cold Brew (Dutch Coffee)', ja: 'コールドブリュー (ダッチコーヒー)', zh: '冷萃咖啡 (冰滴咖啡)' },
+        desc: { en: 'Slow-extracted smooth cold coffee', ja: 'じっくり抽出したまろやかなアイスコーヒー', zh: '慢萃顺滑冰咖啡' },
+        options: [
+          { bean: 'terarosa', price: 3500 },
+          { bean: 'libre', price: 4000 },
+          { bean: 'single', price: 4400 }
+        ]
+      },
+      {
+        category: 'coldbrew',
+        type: 'bean-drink',
+        hasTemp: false,
+        fixedTempKo: '1L Bottle',
+        hasShot: false,
+        hasSyrup: false,
+        ko: '콜드브루(더치커피) 1liter',
+        names: { en: 'Cold Brew 1 Liter Bottle', ja: 'コールドブリュー 1リットルボトル', zh: '冷萃咖啡 1升瓶装' },
+        desc: { en: 'Take-home 1L bottle', ja: 'お持ち帰り用1Lボトル', zh: '外带1升装' },
+        options: [
+          { bean: 'terarosa', price: 23000 },
+          { bean: 'libre', price: 25000 },
+          { bean: 'single', price: 29000 }
+        ]
+      },
+      {
+        category: 'ade',
+        type: 'simple',
+        hasTemp: false,
+        fixedTempKo: 'ICE',
+        hasSyrup: false,
+        ko: '자몽에이드',
+        names: { en: 'Grapefruit Ade', ja: 'グレープフルーツエイド', zh: '西柚气泡饮' },
+        desc: { en: 'Sparkling iced grapefruit drink', ja: '爽やかな炭酸入りグレープフルーツ', zh: '冰爽西柚苏打' },
+        price: 3900
+      },
+      {
+        category: 'ade',
+        type: 'simple',
+        hasTemp: false,
+        fixedTempKo: 'ICE',
+        hasSyrup: false,
+        ko: '청포도에이드',
+        names: { en: 'Green Grape Ade', ja: 'マスカットエイド', zh: '青提气泡饮' },
+        desc: { en: 'Sparkling iced green grape drink', ja: '爽やかな炭酸入りマスカット', zh: '冰爽青提苏打' },
+        price: 4400
+      },
+      {
+        category: 'tea',
+        type: 'simple',
+        hasTemp: true,
+        hasSyrup: false,
+        ko: '자몽차',
+        names: { en: 'Grapefruit Tea', ja: 'グレープフルーツティー', zh: '西柚茶' },
+        desc: { en: 'Sweet & citrusy fruit tea', ja: '甘酸っぱいフルーツティー', zh: '酸甜西柚果茶' },
+        price: 3900
+      },
+      {
+        category: 'tea',
+        type: 'simple',
+        hasTemp: true,
+        hasSyrup: false,
+        ko: '진저라떼',
+        names: { en: 'Ginger Latte', ja: 'ジンジャーラテ', zh: '姜汁拿铁 (无咖啡)' },
+        desc: { en: 'Warming ginger with steamed milk (no coffee)', ja: 'しょうがとミルクの優しいラテ', zh: '暖胃姜汁鲜奶' },
+        price: 4000
+      },
+      {
+        category: 'tea',
+        type: 'simple',
+        hasTemp: true,
+        hasSyrup: false,
+        ko: '생강차',
+        names: { en: 'Ginger Tea', ja: 'しょうが茶', zh: '生姜茶' },
+        desc: { en: 'Traditional Korean ginger tea', ja: '韓国伝統のしょうが茶', zh: '韩国传统生姜茶' },
+        price: 3400
+      },
+      {
+        category: 'tea',
+        type: 'simple',
+        hasTemp: true,
+        hasSyrup: false,
+        ko: '오미자차',
+        names: { en: 'Omija Tea (Five-Flavor Berry)', ja: '五味子茶 (オミジャ茶)', zh: '五味子茶' },
+        desc: { en: 'Traditional Korean five-flavor berry tea', ja: '甘酸っぱい韓国伝統の五味子茶', zh: '韩国传统五味子果茶' },
+        price: 3500
+      },
+      {
+        category: 'tea',
+        type: 'simple',
+        hasTemp: true,
+        hasSyrup: false,
+        ko: '홍차(TWININGS)',
+        names: { en: 'Black Tea (Twinings)', ja: '紅茶 (TWININGS)', zh: '红茶 (川宁 TWININGS)' },
+        desc: { en: 'Classic Twinings black tea', ja: 'トワイニングの紅茶', zh: '川宁经典红茶' },
+        price: 3400
+      },
+      {
+        category: 'tea',
+        type: 'simple',
+        hasTemp: true,
+        hasSyrup: false,
+        ko: '핫/아이스 초코',
+        names: { en: 'Hot / Iced Chocolate', ja: 'ホット／アイスチョコレート', zh: '热/冰巧克力' },
+        desc: { en: 'Rich chocolate drink', ja: '濃厚なチョコレートドリンク', zh: '香浓巧克力饮' },
+        price: 4500
+      },
+      {
+        category: 'tea',
+        type: 'simple',
+        hasTemp: true,
+        hasSyrup: false,
+        ko: '밀크티',
+        names: { en: 'Milk Tea', ja: 'ミルクティー', zh: '奶茶' },
+        desc: { en: 'Smooth brewed black tea with milk', ja: 'まろやかなミルクティー', zh: '香醇奶茶' },
+        price: 3900
+      },
+      {
+        category: 'tea',
+        type: 'simple',
+        hasTemp: true,
+        hasSyrup: false,
+        ko: '우유',
+        names: { en: 'Milk', ja: 'ミルク', zh: '鲜牛奶' },
+        desc: { en: 'Fresh milk (Hot or Iced)', ja: 'ホットまたはアイスミルク', zh: '纯鲜奶 (热/冰)' },
+        price: 3000
+      }
+    ];
+
+    const UI_TEXT = {
+      en: {
+        badge: 'Specialty Coffee',
+        tabMenu: 'Menu & Order',
+        tabBeans: 'Bean Guide',
+        noticeTitle: 'Ordering Guide & Notice',
+        tapHint: 'Tap items to build an order card',
+        notice1: 'All espresso-based coffees come with a <strong>double shot (2 shots)</strong> by default. If you prefer a milder taste, please let us know in advance.',
+        notice2: '<strong>HOT and ICE</strong> drinks are the <strong>same price</strong>.',
+        notice3: 'For coffee, choose your preferred <strong>bean / roaster</strong> (Terarosa, Coffee Libre, Coffee Montage, Single Origin, or Decaf).',
+        notice4: 'Our <strong>Single Origin</strong> bean changes every month.',
+        viewBeansLink: 'View Bean Guide →',
+        beansPageTitle: 'Coffee Bean Guide',
+        beansPageSub: 'Compare our 5 specialty coffee beans and pick the flavor profile you prefer.',
+        backToMenu: '← Back to Menu & Order',
+        cats: { all: 'All', coffee: 'Espresso & Coffee', coldbrew: 'Cold Brew', ade: 'Fruit Ades', tea: 'Tea & Non-Coffee' },
+        showStaff: 'Show Order to Staff',
+        chooseBean: '1. Choose Bean / Roaster',
+        chooseTemp: 'Hot / Iced (Same Price)',
+        chooseShot: 'Espresso Strength',
+        regShot: 'Regular · 2 Shots',
+        mildShot: 'Milder · 연하게',
+        chooseSyrup: 'Sugar Syrup',
+        noSyrup: 'No Syrup',
+        addSyrup: 'Add Sugar Syrup · 시럽 추가',
+        addSyrupShort: 'Add Sugar Syrup',
+        addOrder: 'Add to Order Card',
+        staffSub: 'Please show this screen to the staff at the counter.',
+        total: 'Total',
+        clear: 'Clear',
+        close: 'Close',
+        addBtn: '+ Select'
+      },
+      ja: {
+        badge: 'スペシャルティコーヒー',
+        tabMenu: 'メニュー・注文',
+        tabBeans: 'コーヒー豆ガイド',
+        noticeTitle: 'ご注文案内・お知らせ',
+        tapHint: 'タップして注文カードを作成',
+        notice1: 'エスプレッソ系コーヒーは<strong>ダブルショット（2ショット）</strong>が基本です。薄めをご希望の場合は事前にお申し付けください。',
+        notice2: '<strong>HOT / ICE</strong> は<strong>同一価格</strong>です。',
+        notice3: 'コーヒーはお好みの<strong>豆（ロースタリー）</strong>をお選びいただけます（テラロサ、リブレ、モンタージュ、シングルオリジン、デカフェ）。',
+        notice4: '<strong>シングルオリジン</strong>の豆は毎月変わります。',
+        viewBeansLink: '豆の特徴を見る →',
+        beansPageTitle: 'コーヒー豆ガイド',
+        beansPageSub: '5種類のコーヒー豆の特徴を比べて、お好みの味わいをお選びください。',
+        backToMenu: '← メニュー・注文へ戻る',
+        cats: { all: 'すべて', coffee: 'エスプレッソ・コーヒー', coldbrew: 'コールドブリュー', ade: 'エイド (炭酸)', tea: 'ティー・ノンコーヒー' },
+        showStaff: '店員に見せる注文カード',
+        chooseBean: '1. コーヒー豆を選ぶ',
+        chooseTemp: 'HOT / ICE (同一価格)',
+        chooseShot: '濃さ (ショット)',
+        regShot: '基本 · 2ショット',
+        mildShot: '薄め · 연하게',
+        chooseSyrup: 'シュガーシロップ',
+        noSyrup: 'シロップなし',
+        addSyrup: 'シロップ追加 · 시럽 추가 (Sugar Syrup)',
+        addSyrupShort: 'シロップ追加',
+        addOrder: '注文カードに追加',
+        staffSub: 'レジで店員にこの画面をお見せください。',
+        total: '合計',
+        clear: 'リセット',
+        close: '閉じる',
+        addBtn: '+ 選択'
+      },
+      zh: {
+        badge: '精品咖啡',
+        tabMenu: '菜单与点单',
+        tabBeans: '咖啡豆介绍',
+        noticeTitle: '点单指南与须知',
+        tapHint: '点击饮品生成点单卡',
+        notice1: '所有意式咖啡默认使用<strong>双份浓缩 (2 Shots)</strong>。如需淡一点，请在点单时提前告知。',
+        notice2: '<strong>热饮 (HOT) 与冰饮 (ICE)</strong> 价格<strong>相同</strong>。',
+        notice3: '咖啡类饮品可自选<strong>咖啡豆/烘焙商</strong>（Terarosa、Coffee Libre、Coffee Montage、单一产地、低因）。',
+        notice4: '<strong>单一产地 (Single Origin)</strong> 咖啡豆每月更换。',
+        viewBeansLink: '查看咖啡豆介绍 →',
+        beansPageTitle: '咖啡豆风味指南',
+        beansPageSub: '查看店内5款精品咖啡豆的风味特点，挑选最适合您的口味。',
+        backToMenu: '← 返回菜单与点单',
+        cats: { all: '全部', coffee: '意式咖啡', coldbrew: '冷萃咖啡', ade: '水果气泡饮', tea: '茶与无咖啡因' },
+        showStaff: '向店员出示点单卡',
+        chooseBean: '1. 选择咖啡豆',
+        chooseTemp: '热饮 / 冰饮 (同价)',
+        chooseShot: '浓缩浓度',
+        regShot: '标准 · 双份浓缩',
+        mildShot: '淡一点 · 연하게',
+        chooseSyrup: '糖浆 (Sugar Syrup)',
+        noSyrup: '不加糖浆',
+        addSyrup: '加糖浆 · 시럽 추가 (Sugar Syrup)',
+        addSyrupShort: '加糖浆',
+        addOrder: '加入点单卡',
+        staffSub: '请在柜台向店员出示此画面。',
+        total: '总计',
+        clear: '清空',
+        close: '关闭',
+        addBtn: '+ 选择'
+      },
+      ko: {
+        badge: '스페셜티 커피',
+        tabMenu: '메뉴 · 주문',
+        tabBeans: '원두 설명',
+        noticeTitle: '이용 안내',
+        tapHint: '메뉴를 눌러 주문서 만들기',
+        notice1: '커피는 에스프레소 <strong>투샷</strong>을 기본으로 합니다. 연하게 드시는 분께서는 미리 말씀해 주시면 조정해 드리겠습니다.',
+        notice2: '<strong>HOT / ICE</strong> 음료의 가격이 <strong>동일</strong>합니다.',
+        notice3: '커피 주문 시 원하시는 <strong>원두</strong>(테라로사, 리브레, 몽타주, 싱글오리진, 디카페인)를 선택해 주세요.',
+        notice4: '<strong>싱글오리진</strong> 원두는 매달 바뀝니다.',
+        viewBeansLink: '원두 설명 보기 →',
+        beansPageTitle: '원두 설명 안내',
+        beansPageSub: '커피 베르비에에서 사용하는 5가지 원두의 특징을 확인해 보세요.',
+        backToMenu: '← 메뉴 · 주문으로 돌아가기',
+        cats: { all: '전체', coffee: '에스프레소 · 커피', coldbrew: '콜드브루', ade: '에이드', tea: '차 · 논커피' },
+        showStaff: '직원에게 보여주기',
+        chooseBean: '1. 원두 선택',
+        chooseTemp: 'HOT / ICE (가격 동일)',
+        chooseShot: '농도 선택',
+        regShot: '기본 · 투샷',
+        mildShot: '연하게',
+        chooseSyrup: '설탕 시럽 (Sugar Syrup)',
+        noSyrup: '시럽 없음',
+        addSyrup: '시럽 추가',
+        addSyrupShort: '시럽 추가',
+        addOrder: '주문서에 담기',
+        staffSub: '카운터 직원에게 이 화면을 보여주세요.',
+        total: '합계',
+        clear: '비우기',
+        close: '닫기',
+        addBtn: '+ 담기'
+      }
+    };
+
+    const CAT_ORDER = ['coffee', 'coldbrew', 'ade', 'tea'];
+
+    let currentLang = 'en';
+    let currentPage = 'menu'; // 'menu' | 'beans'
+    let currentCat = 'all';
+    let cart = [];
+
+    // Option modal state
+    let activeItem = null;
+    let selectedBeanIdx = 0;
+    let selectedTemp = 'ICE';
+    let selectedShot = 'regular';
+    let selectedSyrup = 'none';
+
+    const formatKRW = (n) => '₩' + n.toLocaleString('en-US');
+
+    function switchPage(page) {
+      currentPage = page;
+      const menuEl = document.getElementById('page-menu');
+      const beansEl = document.getElementById('page-beans');
+      if (page === 'menu') {
+        menuEl.classList.remove('hidden');
+        beansEl.classList.add('hidden');
+      } else {
+        menuEl.classList.add('hidden');
+        beansEl.classList.remove('hidden');
+      }
+      document.querySelectorAll('.page-tab-btn').forEach(btn => {
+        if (btn.dataset.page === page) {
+          btn.className = 'page-tab-btn py-2 px-3 rounded-lg text-xs font-bold transition bg-stone-900 text-amber-300 shadow-xs';
+        } else {
+          btn.className = 'page-tab-btn py-2 px-3 rounded-lg text-xs font-bold transition text-stone-900 hover:bg-stone-900/10';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyUIText() {
+      const t = UI_TEXT[currentLang];
+      document.getElementById('badge-text').textContent = t.badge;
+      document.getElementById('tab-menu').textContent = t.tabMenu;
+      document.getElementById('tab-beans').textContent = t.tabBeans;
+      document.getElementById('txt-notice-title').textContent = t.noticeTitle;
+      document.getElementById('txt-tap-hint').textContent = t.tapHint;
+      document.getElementById('txt-notice-1').innerHTML = t.notice1;
+      document.getElementById('txt-notice-2').innerHTML = t.notice2;
+      document.getElementById('txt-notice-3').innerHTML = t.notice3;
+      document.getElementById('txt-notice-4').innerHTML = t.notice4;
+      document.getElementById('goto-beans-link').textContent = t.viewBeansLink;
+      document.getElementById('txt-beans-page-title').textContent = t.beansPageTitle;
+      document.getElementById('txt-beans-page-sub').textContent = t.beansPageSub;
+      document.getElementById('back-to-menu-btn').textContent = t.backToMenu;
+      document.getElementById('txt-show-staff').textContent = t.showStaff;
+      document.getElementById('txt-choose-bean').textContent = t.chooseBean;
+      document.getElementById('txt-choose-temp').textContent = t.chooseTemp;
+      document.getElementById('txt-choose-shot').textContent = t.chooseShot;
+      document.getElementById('txt-choose-syrup').textContent = t.chooseSyrup;
+      document.getElementById('confirm-add-btn').textContent = t.addOrder;
+      document.getElementById('txt-staff-sub').textContent = t.staffSub;
+      document.getElementById('txt-total-label').textContent = t.total;
+      document.getElementById('clear-order-btn').textContent = t.clear;
+      document.getElementById('done-staff-btn').textContent = t.close;
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const c = btn.dataset.cat;
+        btn.textContent = t.cats[c];
+        if (c === currentCat) {
+          btn.className = 'cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition bg-stone-900 text-amber-300';
+        } else {
+          btn.className = 'cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white border brand-border text-stone-700 hover:bg-stone-100';
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === currentLang) {
+          btn.className = 'lang-btn px-2 py-1 text-xs font-semibold rounded-md transition bg-stone-900 text-amber-300';
+        } else {
+          btn.className = 'lang-btn px-2 py-1 text-xs font-semibold rounded-md transition text-stone-900 hover:bg-stone-900/10';
+        }
+      });
+
+      renderMenu();
+      renderBeansGuide();
+      renderOrderBar();
+    }
+
+    function renderBeansGuide() {
+      const container = document.getElementById('beans-guide-list');
+      container.innerHTML = BEAN_GUIDE_DATA.map(b => {
+        const tagsHtml = b.tags[currentLang].map(tag =>
+          `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-stone-700">${tag}</span>`
+        ).join('');
+        return `
+          <article class="bg-white rounded-2xl border brand-border shadow-xs p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-stone-900 text-amber-300 text-xs font-extrabold shrink-0">${b.num}</span>
+                <div>
+                  <h3 class="text-base font-bold text-stone-900 leading-tight">${b.title[currentLang]}</h3>
+                  <p class="text-[11px] font-medium text-stone-500">${b.subtitle[currentLang]}</p>
+                </div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full border text-[11px] font-bold ${b.accent}">${b.highlight[currentLang]}</span>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed">${b.desc[currentLang]}</p>
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              ${tagsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menu-container');
+      const t = UI_TEXT[currentLang];
+      const catsToRender = currentCat === 'all' ? CAT_ORDER : [currentCat];
+
+      let html = '';
+      catsToRender.forEach(cat => {
+        const items = MENU_DATA.filter(i => i.category === cat);
+        if (!items.length) return;
+
+        html += `<section class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-stone-600 px-1">${t.cats[cat]}</h3>`;
+
+        if (cat === 'coffee' || cat === 'coldbrew') {
+          html += `<div class="space-y-3">`;
+          items.forEach(item => {
+            const idx = MENU_DATA.indexOf(item);
+            const rowsHtml = item.options.map(opt => `
+              <div class="flex items-center justify-between py-1.5 border-b border-stone-100 last:border-0 text-sm">
+                <span class="text-stone-700 font-medium">${BEANS[opt.bean][currentLang]} <span class="text-xs text-stone-400">${currentLang !== 'ko' ? BEANS[opt.bean].ko : ''}</span></span>
+                <span class="font-bold text-stone-900 tabular-nums">${formatKRW(opt.price)}</span>
+              </div>
+            `).join('');
+
+            html += `
+              <div class="bg-white rounded-2xl border brand-border p-4 shadow-xs hover:border-amber-400 transition">
+                <div class="flex items-start justify-between gap-3 mb-2">
+                  <div>
+                    <h4 class="text-base font-bold text-stone-900">${item.names[currentLang]}</h4>
+                    <p class="text-xs text-stone-500">${currentLang !== 'ko' ? item.ko + ' · ' : ''}${item.desc[currentLang]}</p>
+                  </div>
+                  <button type="button" data-item-idx="${idx}" class="select-item-btn shrink-0 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 text-xs font-bold transition">
+                    ${t.addBtn}
+                  </button>
+                </div>
+                <div class="mt-2 pt-1 border-t border-stone-100">
+                  ${rowsHtml}
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else {
+          const borderColor = cat === 'ade' ? 'border-sky-300' : 'border-amber-300';
+          html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+          items.forEach(item => {
+            const idx = MENU_DATA.indexOf(item);
+            html += `
+              <button type="button" data-item-idx="${idx}" class="select-item-btn text-left bg-white rounded-2xl border-2 ${borderColor} p-3.5 shadow-xs hover:shadow-md active:scale-[0.99] transition flex items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-stone-900">${item.names[currentLang]}</h4>
+                  ${currentLang !== 'ko' ? `<p class="text-xs font-medium text-stone-500">${item.ko}</p>` : ''}
+                  <p class="text-[11px] text-stone-500 mt-0.5">${item.desc[currentLang]}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="block text-sm font-extrabold text-stone-900 tabular-nums">${formatKRW(item.price)}</span>
+                  <span class="inline-block mt-1 text-[10px] font-semibold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full">${item.hasTemp ? 'HOT / ICE' : 'ICE'}</span>
+                </div>
+              </button>
+            `;
+          });
+          html += `</div>`;
+        }
+        html += `</section>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openOptionModal(itemIdx) {
+      activeItem = MENU_DATA[itemIdx];
+      selectedBeanIdx = 0;
+      selectedTemp = activeItem.hasTemp ? 'ICE' : (activeItem.fixedTempKo || 'ICE');
+      selectedShot = 'regular';
+      selectedSyrup = 'none';
+
+      const t = UI_TEXT[currentLang];
+      document.getElementById('opt-modal-title').textContent = activeItem.names[currentLang];
+      document.getElementById('opt-modal-ko').textContent = activeItem.ko;
+
+      const beanSection = document.getElementById('opt-bean-section');
+      const beanList = document.getElementById('opt-bean-list');
+      if (activeItem.type === 'bean-drink') {
+        beanSection.classList.remove('hidden');
+        beanList.innerHTML = activeItem.options.map((opt, idx) => `
+          <button type="button" data-bean-idx="${idx}" class="bean-choice-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition">
+            <span>${BEANS[opt.bean][currentLang]} <span class="text-xs font-normal opacity-75">(${BEANS[opt.bean].ko})</span></span>
+            <span class="tabular-nums">${formatKRW(opt.price)}</span>
+          </button>
+        `).join('');
+      } else {
+        beanSection.classList.add('hidden');
+        beanList.innerHTML = '';
+      }
+
+      const tempSection = document.getElementById('opt-temp-section');
+      if (activeItem.hasTemp) {
+        tempSection.classList.remove('hidden');
+      } else {
+        tempSection.classList.add('hidden');
+      }
+
+      const shotSection = document.getElementById('opt-shot-section');
+      if (activeItem.hasShot) {
+        shotSection.classList.remove('hidden');
+        document.querySelector('[data-shot="regular"]').textContent = t.regShot;
+        document.querySelector('[data-shot="mild"]').textContent = t.mildShot;
+      } else {
+        shotSection.classList.add('hidden');
+      }
+
+      const syrupSection = document.getElementById('opt-syrup-section');
+      if (activeItem.hasSyrup) {
+        syrupSection.classList.remove('hidden');
+        document.querySelector('[data-syrup="none"]').textContent = t.noSyrup;
+        document.querySelector('[data-syrup="add"]').textContent = t.addSyrup;
+      } else {
+        syrupSection.classList.add('hidden');
+      }
+
+      syncOptionModalStyles();
+      const modal = document.getElementById('option-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function syncOptionModalStyles() {
+      document.querySelectorAll('.bean-choice-btn').forEach(btn => {
+        const idx = Number(btn.dataset.beanIdx);
+        if (idx === selectedBeanIdx) {
+          btn.className = 'bean-choice-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-stone-900 bg-amber-50 text-stone-900 text-sm font-bold transition';
+        } else {
+          btn.className = 'bean-choice-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 text-sm font-medium hover:bg-stone-50 transition';
+        }
+      });
+
+      document.querySelectorAll('.temp-choice-btn').forEach(btn => {
+        if (btn.dataset.temp === selectedTemp) {
+          btn.className = 'temp-choice-btn py-2.5 px-3 rounded-xl border-2 border-stone-900 bg-amber-50 text-stone-900 text-sm font-bold transition';
+        } else {
+          btn.className = 'temp-choice-btn py-2.5 px-3 rounded-xl border border-stone-200 bg-white text-stone-600 text-sm font-medium hover:bg-stone-50 transition';
+        }
+      });
+
+      document.querySelectorAll('.shot-choice-btn').forEach(btn => {
+        if (btn.dataset.shot === selectedShot) {
+          btn.className = 'shot-choice-btn py-2.5 px-3 rounded-xl border-2 border-stone-900 bg-amber-50 text-stone-900 text-xs font-bold transition';
+        } else {
+          btn.className = 'shot-choice-btn py-2.5 px-3 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-medium hover:bg-stone-50 transition';
+        }
+      });
+
+      document.querySelectorAll('.syrup-choice-btn').forEach(btn => {
+        if (btn.dataset.syrup === selectedSyrup) {
+          btn.className = 'syrup-choice-btn py-2.5 px-3 rounded-xl border-2 border-stone-900 bg-amber-50 text-stone-900 text-xs font-bold transition';
+        } else {
+          btn.className = 'syrup-choice-btn py-2.5 px-3 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-medium hover:bg-stone-50 transition';
+        }
+      });
+    }
+
+    function closeOptionModal() {
+      const modal = document.getElementById('option-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addCurrentOptionToCart() {
+      if (!activeItem) return;
+      let price = activeItem.price || 0;
+      let beanKo = '';
+      let beanLocal = '';
+      if (activeItem.type === 'bean-drink') {
+        const opt = activeItem.options[selectedBeanIdx];
+        price = opt.price;
+        beanKo = BEANS[opt.bean].ko;
+        beanLocal = BEANS[opt.bean][currentLang];
+      }
+      const tempLabel = activeItem.hasTemp ? selectedTemp : (activeItem.fixedTempKo || 'ICE');
+      const shotKo = (activeItem.hasShot && selectedShot === 'mild') ? '연하게' : '';
+      const syrupKo = (activeItem.hasSyrup && selectedSyrup === 'add') ? '시럽 추가 (Sugar Syrup)' : '';
+
+      cart.push({
+        id: Date.now() + Math.random(),
+        ko: activeItem.ko,
+        localName: activeItem.names[currentLang],
+        beanKo,
+        beanLocal,
+        temp: tempLabel,
+        shotKo,
+        syrupKo,
+        price
+      });
+
+      closeOptionModal();
+      renderOrderBar();
+    }
+
+    function renderOrderBar() {
+      const bar = document.getElementById('order-bar');
+      if (cart.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      document.getElementById('order-count-badge').textContent = cart.length;
+      document.getElementById('order-total-text').textContent = formatKRW(total);
+    }
+
+    function openStaffModal() {
+      const listEl = document.getElementById('staff-order-list');
+      if (cart.length === 0) return;
+
+      const t = UI_TEXT[currentLang];
+      listEl.innerHTML = cart.map((item, idx) => {
+        const koDetails = [item.beanKo, item.temp, item.shotKo, item.syrupKo].filter(Boolean).join(' · ');
+        const localDetails = [
+          item.beanLocal,
+          item.temp,
+          item.shotKo ? 'Milder' : '',
+          item.syrupKo ? t.addSyrupShort : ''
+        ].filter(Boolean).join(' · ');
+        return `
+          <div class="flex items-center justify-between gap-3 bg-amber-50/70 border border-amber-200 rounded-xl p-3">
+            <div>
+              <p class="text-base font-extrabold text-stone-900">${item.ko}${koDetails ? ` <span class="text-sm font-bold text-amber-800">(${koDetails})</span>` : ''}</p>
+              <p class="text-xs text-stone-600">${item.localName}${localDetails ? ` · ${localDetails}` : ''}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-sm font-bold text-stone-900 tabular-nums">${formatKRW(item.price)}</span>
+              <button type="button" data-remove-idx="${idx}" class="remove-cart-btn p-1 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 transition" aria-label="Remove item">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      document.getElementById('staff-total-price').textContent = formatKRW(total);
+
+      const modal = document.getElementById('staff-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStaffModal() {
+      const modal = document.getElementById('staff-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        applyUIText();
+      });
+    });
+
+    document.querySelectorAll('.page-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchPage(btn.dataset.page);
+      });
+    });
+
+    document.getElementById('goto-beans-link').addEventListener('click', () => {
+      switchPage('beans');
+    });
+
+    document.getElementById('back-to-menu-btn').addEventListener('click', () => {
+      switchPage('menu');
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCat = btn.dataset.cat;
+        applyUIText();
+      });
+    });
+
+    document.getElementById('menu-container').addEventListener('click', (e) => {
+      const btn = e.target.closest('.select-item-btn');
+      if (btn) {
+        openOptionModal(Number(btn.dataset.itemIdx));
+      }
+    });
+
+    document.getElementById('opt-bean-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('.bean-choice-btn');
+      if (btn) {
+        selectedBeanIdx = Number(btn.dataset.beanIdx);
+        syncOptionModalStyles();
+      }
+    });
+
+    document.querySelectorAll('.temp-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedTemp = btn.dataset.temp;
+        syncOptionModalStyles();
+      });
+    });
+
+    document.querySelectorAll('.shot-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedShot = btn.dataset.shot;
+        syncOptionModalStyles();
+      });
+    });
+
+    document.querySelectorAll('.syrup-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedSyrup = btn.dataset.syrup;
+        syncOptionModalStyles();
+      });
+    });
+
+    document.getElementById('confirm-add-btn').addEventListener('click', addCurrentOptionToCart);
+    document.getElementById('close-opt-modal').addEventListener('click', closeOptionModal);
+    document.getElementById('option-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'option-modal') closeOptionModal();
+    });
+
+    document.getElementById('open-order-btn').addEventListener('click', openStaffModal);
+    document.getElementById('close-staff-modal').addEventListener('click', closeStaffModal);
+    document.getElementById('done-staff-btn').addEventListener('click', closeStaffModal);
+    document.getElementById('staff-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'staff-modal') closeStaffModal();
+    });
+
+    document.getElementById('clear-order-btn').addEventListener('click', () => {
+      cart = [];
+      closeStaffModal();
+      renderOrderBar();
+    });
+
+    document.getElementById('staff-order-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('.remove-cart-btn');
+      if (btn) {
+        const idx = Number(btn.dataset.removeIdx);
+        cart.splice(idx, 1);
+        renderOrderBar();
+        if (cart.length === 0) {
+          closeStaffModal();
+        } else {
+          openStaffModal();
+        }
+      }
+    });
+
+    // Init
+    applyUIText();
+  </script>
+</body>
+</html>
